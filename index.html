@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Capprixe Pedidos</title>
+  <meta name="description" content="Acompanhamento de pedidos da Capprixe Cortinas Sob Medida">
+  <meta name="theme-color" content="#694878">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Capprixe">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <script>
+    // Endereço do app. Para testar o modo sem o rodapé do Streamlit, acrescente "?embed=true".
+    var APP = "https://capprixe-pedidos.streamlit.app/";
+    // Aberto pelo ícone da tela inicial (start_url tem ?abrir) ou como app instalado: vai direto ao app.
+    var instalado = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+    if (new URLSearchParams(location.search).has("abrir") || instalado) {
+      location.replace(APP);
+    }
+  </script>
+  <style>
+    :root { --ameixa: #694878; --noite: #3B2944; --perola: #F8F1F7; --champanhe: #E8D8B0; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: var(--noite); color: var(--perola);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 32px 20px; text-align: center;
+    }
+    main { width: 100%; max-width: 380px; }
+    img { width: 132px; height: auto; }
+    h1 { font-weight: 300; font-size: 1.9rem; letter-spacing: .14em; margin: 20px 0 4px; }
+    .sub { color: var(--champanhe); letter-spacing: .2em; font-size: .78rem; margin: 0 0 32px; }
+    .botao {
+      display: block; width: 100%; padding: 15px; border: 0; border-radius: 10px;
+      background: var(--ameixa); color: #fff; font-size: 1.05rem; text-decoration: none; cursor: pointer;
+    }
+    .botao:hover { filter: brightness(1.12); }
+    #instalar { margin-top: 12px; background: transparent; border: 1px solid var(--champanhe); color: var(--champanhe); }
+    .dica {
+      margin-top: 28px; padding: 16px; border-radius: 10px; text-align: left;
+      background: rgba(248, 241, 247, .07); font-size: .9rem; line-height: 1.5;
+    }
+    .dica strong { color: var(--champanhe); }
+    .dica p { margin: 0 0 8px; }
+    .dica p:last-child { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <img src="logo.png" alt="Capprixe">
+    <h1>CAPPRIXE</h1>
+    <p class="sub">PEDIDOS</p>
+
+    <a class="botao" id="abrir" href="https://capprixe-pedidos.streamlit.app/">Abrir o app</a>
+    <button class="botao" id="instalar" hidden>Instalar na tela inicial</button>
+
+    <div class="dica">
+      <p><strong>Coloque o app na tela inicial do celular</strong></p>
+      <p><strong>Android:</strong> toque no menu do navegador (⋮) e em <em>Adicionar à tela inicial</em> ou <em>Instalar app</em>.</p>
+      <p><strong>iPhone:</strong> no Safari, toque em Compartilhar (□↑) e em <em>Adicionar à Tela de Início</em>.</p>
+    </div>
+  </main>
+  <script>
+    document.getElementById("abrir").href = APP;
+    // A partir daqui, o endereço desta página já leva direto ao app: quem salvar o atalho
+    // (ou recarregar) cai no app, e não nesta página.
+    history.replaceState(null, "", "?abrir=1");
+
+    // Android (Chrome e derivados): botão de instalar, quando o navegador oferece
+    var pedido;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      pedido = e;
+      document.getElementById("instalar").hidden = false;
+    });
+    document.getElementById("instalar").addEventListener("click", function () {
+      if (pedido) { pedido.prompt(); pedido = null; this.hidden = true; }
+    });
+  </script>
+</body>
+</html>
