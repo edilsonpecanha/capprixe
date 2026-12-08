@@ -13,9 +13,11 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <script>
-    // Endereço do app. Para testar o modo sem o rodapé do Streamlit, acrescente "?embed=true".
-    var APP = "https://capprixe-pedidos.streamlit.app/";
-    // Aberto pelo ícone da tela inicial (start_url tem ?abrir) ou como app instalado: vai direto ao app.
+    // Endereço do app. "?embed=true" esconde o botão do Streamlit e a foto do autor no rodapé.
+    var APP = "https://capprixe-pedidos.streamlit.app/?embed=true";
+    // Só vai direto ao app quando aberto pelo ícone da tela inicial: o start_url do manifesto tem
+    // ?abrir (Android) e, no iPhone, o atalho abre como app (navigator.standalone).
+    // Aberta pelo navegador, mostra a página com o botão e as instruções.
     var instalado = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
     if (new URLSearchParams(location.search).has("abrir") || instalado) {
       location.replace(APP);
@@ -56,7 +58,7 @@
     <h1>CAPPRIXE</h1>
     <p class="sub">PEDIDOS</p>
 
-    <a class="botao" id="abrir" href="https://capprixe-pedidos.streamlit.app/">Abrir o app</a>
+    <a class="botao" id="abrir" href="https://capprixe-pedidos.streamlit.app/?embed=true">Abrir o app</a>
     <button class="botao" id="instalar" hidden>Instalar na tela inicial</button>
 
     <div class="dica">
@@ -67,9 +69,6 @@
   </main>
   <script>
     document.getElementById("abrir").href = APP;
-    // A partir daqui, o endereço desta página já leva direto ao app: quem salvar o atalho
-    // (ou recarregar) cai no app, e não nesta página.
-    history.replaceState(null, "", "?abrir=1");
 
     // Android (Chrome e derivados): botão de instalar, quando o navegador oferece
     var pedido;
